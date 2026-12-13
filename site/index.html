@@ -77,19 +77,29 @@ h1 span:nth-child(2){padding-left:.14em}
 [hidden]{display:none!important}
 @media (max-width:700px){
   body{padding:16px 16px 24px}
-  .top{margin-bottom:18px;gap:12px}
+  .top{margin-bottom:16px;gap:12px}
   h1{font-size:34px}
   .count{font-size:14px;margin-top:6px}
   .switches{width:100%;gap:8px}
-  .switch{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .switch button{font-size:13px;padding:7px 12px;white-space:nowrap}
-  .year{width:200px;padding-right:12px}
-  .ynum{font-size:34px}
-  .ylist a{padding:10px 12px;min-height:48px}
-  .pname{font-size:15px}
+  .switch{display:flex;width:100%;border-radius:22px}
+  .switch button{flex:1 1 0;font-size:13px;padding:8px 6px;line-height:1.15;border-radius:18px}
+  .timeline{overflow:visible}
+  .track{flex-direction:column;min-width:0;gap:22px}
+  .track::before,.dot{display:none}
+  .year{width:auto;padding-right:0}
+  .yhead{height:auto;border-bottom:1px solid var(--black);padding-bottom:4px}
+  .ynum{font-size:30px;padding-bottom:2px}
+  .year.now .ynum{padding:2px 6px 3px}
+  .ytag{padding-bottom:6px}
+  .ylist{padding-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .ylist a{padding:8px 10px;min-height:44px;gap:8px}
+  .ylist .shape{--s:22px!important}
+  .pname{font-size:14px}
+  .empty{grid-column:1/-1;padding:4px 0}
   .phead .pname{font-size:18px}
   .prod{padding:14px}
-  .hint,.legend{font-size:12px}
+  .hint{display:none}
+  .legend{font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -166,7 +176,7 @@ h1 span:nth-child(2){padding-left:.14em}
     col.appendChild(ul);track.appendChild(col);
   }
   // scroll so the current year is in view
-  requestAnimationFrame(function(){var now=track.querySelector('.now');if(now){tl.scrollLeft=Math.max(0,now.offsetLeft-(tl.clientWidth<600?0:2*now.offsetWidth));}else{tl.scrollLeft=tl.scrollWidth;}});
+  requestAnimationFrame(function(){var now=track.querySelector('.now');if(now){if(window.innerWidth<=700){window.scrollTo(0,Math.max(0,now.offsetTop-12));}else{tl.scrollLeft=Math.max(0,now.offsetLeft-2*now.offsetWidth);}}else{tl.scrollLeft=tl.scrollWidth;}});
 
   // By production
   titles.filter(function(t){return shown.indexOf(t)>-1;}).forEach(function(t){

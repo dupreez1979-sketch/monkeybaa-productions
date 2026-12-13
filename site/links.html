@@ -21,20 +21,25 @@ a:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
 .pill{display:inline-flex;align-items:center;gap:8px;font-family:"Gellix",Arial,sans-serif;font-weight:600;font-size:15px;padding:9px 16px;border-radius:999px;background:var(--bg);color:var(--fg);transition:background .16s,color .16s}
 .pill::after{content:"\2197";font-size:13px;opacity:.7}
 .pill:hover{background:var(--black);color:var(--white)}
+.pill.itpill{display:none;background:#CBD1D5;color:#000}
+.pill.itpill::after{content:none}
 .it{margin-top:14px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
 .it strong{font-family:"Gellix",Arial,sans-serif;font-weight:700}
 .it a{text-decoration:underline;text-underline-offset:3px}
 .it a:hover{color:var(--teal)}
 .it .edit{margin-left:auto;font-size:13px;color:#555}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:700px){
-  body{padding:6px 16px 6px}
-  h2{font-size:22px;margin-bottom:10px}
-  .pills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-  .pill{flex:none;font-size:14px;padding:8px 14px}
-  .it{font-size:14px;gap:4px 14px;margin-top:8px}
+  body{padding:6px 16px 4px}
+  h2{font-size:20px;margin-bottom:8px}
+  .pills{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .pill{font-size:12px;padding:5px 10px;min-width:0;justify-content:space-between;line-height:16px}
+  .pill.itpill{display:inline-flex}
+  .it{display:none!important}
+  .pill::after{font-size:11px}
+  .it{font-size:12px;gap:2px 10px;margin-top:8px}
   .it .edit{margin-left:0}
 }
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -52,8 +57,9 @@ a:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
     a.className='pill';a.href=l[2];a.target='_blank';a.rel='noopener';a.title=l[0];
     a.style.setProperty('--bg',c[0]);a.style.setProperty('--fg',c[1]);
     var h=document.createElement('span');h.className='vh';h.textContent=l[0]+': ';a.appendChild(h);
-    a.appendChild(document.createTextNode(l[1]));nav.appendChild(a);
+    var tx=document.createElement('span');tx.textContent=l[1];tx.style.cssText='overflow:hidden;text-overflow:ellipsis;white-space:nowrap';a.appendChild(tx);nav.appendChild(a);
   });
+  var it=document.createElement('a');it.className='pill itpill';it.href='tel:1300662447';it.target='_top';it.textContent='IT support 1300 662 447';nav.appendChild(it);
 })();
 </script>
 </body>
