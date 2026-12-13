@@ -27,7 +27,10 @@ a:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
 .it strong{font-family:"Gellix",Arial,sans-serif;font-weight:700}
 .it a{text-decoration:underline;text-underline-offset:3px}
 .it a:hover{color:var(--teal)}
-.it .edit{margin-left:auto;font-size:13px;color:#555}
+.hrow{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.hrow h2{margin-bottom:0}
+.hlink{font-size:14px;text-decoration:underline;text-underline-offset:3px;color:#444}
+.hlink:hover{color:var(--teal)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:700px){
   body{padding:6px 16px 4px}
@@ -38,15 +41,16 @@ a:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
   .it{display:none!important}
   .pill::after{font-size:11px}
   .it{font-size:12px;gap:2px 10px;margin-top:8px}
-  .it .edit{margin-left:0}
+  .hrow{margin-bottom:8px}
+  .hlink{font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<h2>Handy links</h2>
+<div class="hrow"><h2>Handy links</h2><a class="hlink" href="https://monkeybaa.sharepoint.com/sites/MonkeyBaaTheatreCo/Lists/Handy%20links/AllItems.aspx" target="_top">Edit links</a></div>
 <nav class="pills" id="pills" aria-label="Handy links"></nav>
-<p class="it"><strong>IT support</strong><span>ITLC</span><a href="tel:1300662447" target="_top">1300 662 447</a><a href="mailto:support@itlc.com.au" target="_top">support@itlc.com.au</a><a class="edit" href="https://monkeybaa.sharepoint.com/sites/MonkeyBaaTheatreCo/Lists/Handy%20links/AllItems.aspx" target="_top">Edit links</a></p>
+<p class="it"><strong>IT support</strong><span>ITLC</span><a href="tel:1300662447" target="_top">1300 662 447</a><a href="mailto:support@itlc.com.au" target="_top">support@itlc.com.au</a></p>
 <script src="links.js"></script>
 <script>
 (function(){

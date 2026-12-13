@@ -17,6 +17,12 @@ body{font-family:"Sebenta",Georgia,serif;font-size:16px;line-height:1.4;padding:
 h2{font-family:"Gellix",Arial,sans-serif;font-weight:700;font-size:30px;line-height:1;letter-spacing:-.02em;margin-bottom:16px}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.hrow h2{margin-bottom:0}
+.howto{display:inline-flex;align-items:center;gap:8px;font-family:"Gellix",Arial,sans-serif;font-weight:600;font-size:15px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--yellow);color:var(--black);transition:background .16s,color .16s}
+.howto .q{width:24px;height:24px;border-radius:50%;background:var(--black);color:var(--yellow);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.howto:hover{background:var(--black);color:var(--white)}
+.howto:hover .q{background:var(--yellow);color:var(--black)}
 .tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
 .tile{display:flex;flex-direction:column;background:var(--neutral-1);transition:background .16s}
 .art{height:118px;display:flex;align-items:center;justify-content:center}
@@ -29,8 +35,11 @@ a:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
 @media (max-width:900px){
   body{padding:6px 16px 4px}
   h2{font-size:20px;margin-bottom:10px}
+  .hrow{margin-bottom:7px}
+  .howto{font-size:12px;padding:3px 10px 3px 3px;gap:6px}
+  .howto .q{width:18px;height:18px;font-size:11px}
   .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-  .art{height:56px}
+  .art{height:54px}
   .shape{width:34px;height:34px}
   .label{font-size:12px;padding:6px 4px;text-align:center;white-space:normal;line-height:1.15;min-height:36px;display:flex;align-items:center;justify-content:center}
 }
@@ -38,7 +47,7 @@ a:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
 </style>
 </head>
 <body>
-<h2>Work areas</h2>
+<div class="hrow"><h2>Work areas</h2><a class="howto" href="https://monkeybaa.sharepoint.com/sites/MonkeyBaaTheatreCo/SitePages/How-to.aspx" target="_top"><span class="q" aria-hidden="true">?</span>How to</a></div>
 <nav class="tiles" aria-label="Work areas">
   <a class="tile" href="https://monkeybaa.sharepoint.com/sites/MonkeyBaaTheatreCo/Shared%20Documents/Admin" target="_top"><span class="art"><span class="shape" style="--m:url(shapes/shape-block.png);--c:var(--teal)" aria-hidden="true"></span></span><span class="label">Admin</span></a>
   <a class="tile" href="https://monkeybaa.sharepoint.com/sites/MonkeyBaaTheatreCo/Shared%20Documents/Finance" target="_top"><span class="art"><span class="shape" style="--m:url(shapes/shape-triangle.png);--c:#FF7552" aria-hidden="true"></span></span><span class="label">Finance</span></a>
