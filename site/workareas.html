@@ -25,7 +25,17 @@ a:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
 .tile:hover{background:var(--neutral-2)}
 .tile:hover .shape{transform:scale(1.08)}
 .tile:hover .label{background:var(--black);color:var(--white);border-color:var(--black)}
-@media (max-width:900px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:900px){
+  body{padding:6px 16px 6px}
+  h2{font-size:22px;margin-bottom:10px}
+  html,body{overflow-y:hidden}
+  .tiles{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .tile{flex:0 0 132px;scroll-snap-align:start}
+  .art{height:96px}
+  .shape{width:52px;height:52px}
+  .label{font-size:15px;padding:10px 12px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>

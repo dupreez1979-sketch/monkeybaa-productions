@@ -26,6 +26,14 @@ a:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
 .it a{text-decoration:underline;text-underline-offset:3px}
 .it a:hover{color:var(--teal)}
 .it .edit{margin-left:auto;font-size:13px;color:#555}
+@media (max-width:700px){
+  body{padding:6px 16px 6px}
+  h2{font-size:22px;margin-bottom:10px}
+  .pills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .pill{flex:none;font-size:14px;padding:8px 14px}
+  .it{font-size:14px;gap:4px 14px;margin-top:8px}
+  .it .edit{margin-left:0}
+}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>

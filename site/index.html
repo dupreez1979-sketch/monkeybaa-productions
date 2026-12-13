@@ -54,7 +54,7 @@ h1 span:nth-child(2){padding-left:.14em}
 .hint{font-size:13px;margin-top:6px}
 
 /* By production */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}
 .prod{background:var(--neutral-1);padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px}
 .prod:nth-child(4n+2){background:var(--neutral-2)}
 .prod:nth-child(4n+3){background:var(--grey-1)}
@@ -75,6 +75,22 @@ h1 span:nth-child(2){padding-left:.14em}
 .years a.nga{border-style:dashed;border-color:#8a8f93;color:#6b7075;background:transparent;text-decoration:line-through}
 .years a.nga:hover{background:var(--grey-1);color:var(--black)}
 [hidden]{display:none!important}
+@media (max-width:700px){
+  body{padding:16px 16px 24px}
+  .top{margin-bottom:18px;gap:12px}
+  h1{font-size:34px}
+  .count{font-size:14px;margin-top:6px}
+  .switches{width:100%;gap:8px}
+  .switch{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .switch button{font-size:13px;padding:7px 12px;white-space:nowrap}
+  .year{width:200px;padding-right:12px}
+  .ynum{font-size:34px}
+  .ylist a{padding:10px 12px;min-height:48px}
+  .pname{font-size:15px}
+  .phead .pname{font-size:18px}
+  .prod{padding:14px}
+  .hint,.legend{font-size:12px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -150,7 +166,7 @@ h1 span:nth-child(2){padding-left:.14em}
     col.appendChild(ul);track.appendChild(col);
   }
   // scroll so the current year is in view
-  requestAnimationFrame(function(){var now=track.querySelector('.now');if(now){tl.scrollLeft=Math.max(0,now.offsetLeft-2*now.offsetWidth);}else{tl.scrollLeft=tl.scrollWidth;}});
+  requestAnimationFrame(function(){var now=track.querySelector('.now');if(now){tl.scrollLeft=Math.max(0,now.offsetLeft-(tl.clientWidth<600?0:2*now.offsetWidth));}else{tl.scrollLeft=tl.scrollWidth;}});
 
   // By production
   titles.filter(function(t){return shown.indexOf(t)>-1;}).forEach(function(t){
