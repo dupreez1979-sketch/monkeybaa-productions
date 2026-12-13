@@ -25,22 +25,28 @@ a:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
 .it strong{font-family:"Gellix",Arial,sans-serif;font-weight:700}
 .it a{text-decoration:underline;text-underline-offset:3px}
 .it a:hover{color:var(--teal)}
+.it .edit{margin-left:auto;font-size:13px;color:#555}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <h2>Handy links</h2>
-<nav class="pills" aria-label="Handy links">
-  <a class="pill" href="https://calendly.com/kaztower-trainingroom" target="_blank" rel="noopener" title="Room bookings" style="--bg:var(--teal);--fg:#fff"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Room bookings: </span>Level 1 Training Room</a>
-  <a class="pill" href="https://calendly.com/kaztower-boardroom" target="_blank" rel="noopener" title="Room bookings" style="--bg:var(--teal);--fg:#fff"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Room bookings: </span>Level 1 Board Room</a>
-  <a class="pill" href="https://wwccemployer.ocg.nsw.gov.au/Login" target="_blank" rel="noopener" title="Child safety" style="--bg:var(--pink);--fg:#000"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Child safety: </span>WWCC Verification</a>
-  <a class="pill" href="https://monkeybaa.smo.org.au/auth/login" target="_blank" rel="noopener" title="Child safety" style="--bg:var(--pink);--fg:#000"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Child safety: </span>Child Safety System</a>
-  <a class="pill" href="https://www.monkeybaa.com.au/about-us/child-safety" target="_blank" rel="noopener" title="Child safety" style="--bg:var(--pink);--fg:#000"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Child safety: </span>Child Safety Webpage</a>
-  <a class="pill" href="https://monkeybaa.sharepoint.com/sites/MonkeyBaaTheatreCo/Shared%20Documents/Admin/Monkey%20Baa%20Systems%20Cheat%20Sheet.pdf" target="_blank" rel="noopener" title="Systems" style="--bg:var(--yellow);--fg:#000"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Systems: </span>Systems Cheat Sheet</a>
-  <a class="pill" href="https://monkeybaa-team.monday.com/" target="_blank" rel="noopener" title="Systems" style="--bg:var(--yellow);--fg:#000"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Systems: </span>Monday.com</a>
-  <a class="pill" href="https://dashboard.aircall.io/login" target="_blank" rel="noopener" title="Systems" style="--bg:var(--yellow);--fg:#000"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Systems: </span>Aircall</a>
-  <a class="pill" href="https://hub.stageandscreen.travel/Account/Login" target="_blank" rel="noopener" title="Systems" style="--bg:var(--yellow);--fg:#000"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Systems: </span>Stage and Screen Travel</a>
-</nav>
-<p class="it"><strong>IT support</strong><span>ITLC</span><a href="tel:1300662447" target="_top">1300 662 447</a><a href="mailto:support@itlc.com.au" target="_top">support@itlc.com.au</a></p>
+<nav class="pills" id="pills" aria-label="Handy links"></nav>
+<p class="it"><strong>IT support</strong><span>ITLC</span><a href="tel:1300662447" target="_top">1300 662 447</a><a href="mailto:support@itlc.com.au" target="_top">support@itlc.com.au</a><a class="edit" href="https://monkeybaa.sharepoint.com/sites/MonkeyBaaTheatreCo/Lists/Handy%20links/AllItems.aspx" target="_top">Edit links</a></p>
+<script src="links.js"></script>
+<script>
+(function(){
+  var cats={"Room bookings":["var(--teal)","#fff"],"Child safety":["var(--pink)","#000"],"Systems":["var(--yellow)","#000"],"Other":["var(--neutral-2)","#000"]};
+  var nav=document.getElementById('pills');
+  (window.HANDY_LINKS||[]).forEach(function(l){
+    var c=cats[l[0]]||cats.Other,a=document.createElement('a');
+    a.className='pill';a.href=l[2];a.target='_blank';a.rel='noopener';a.title=l[0];
+    a.style.setProperty('--bg',c[0]);a.style.setProperty('--fg',c[1]);
+    var h=document.createElement('span');h.className='vh';h.textContent=l[0]+': ';a.appendChild(h);
+    a.appendChild(document.createTextNode(l[1]));nav.appendChild(a);
+  });
+})();
+</script>
 </body>
 </html>

@@ -10,6 +10,7 @@ const ROOT = "Productions";
 const MAX_DEPTH = 3; // Productions/2027/Show, Productions/_PRODUCTIONS_ARCHIVE/2018/Show
 const STATUS = { "Completed": "c", "Planned": "p", "Not going ahead": "n" };
 const OUT = new URL("../site/data.js", import.meta.url);
+const LINKS_OUT = new URL("../site/links.js", import.meta.url);
 
 async function token() {
   const r = await fetch(`https://login.microsoftonline.com/${TENANT_ID}/oauth2/v2.0/token`, {
@@ -63,3 +64,26 @@ const out = "// [title, year, creativeDevelopment(0/1), folderUrl, status: c=Com
 const prev = await readFile(OUT, "utf8").catch(() => "");
 if (prev === out) console.log(`No change (${rows.length} folders).`);
 else { await writeFile(OUT, out); console.log(`Updated data.js (${rows.length} folders).`); }
+
+// Handy links: SharePoint list "Handy links" (Title, Link, Category, Order, Show)
+try {
+  let url = `/sites/${site.id}/lists/Handy links/items?$expand=fields($select=Title,HLink,HCategory,HOrder,HShow)&$top=200`;
+  const links = [];
+  while (url) {
+    const page = await g(url);
+    for (const it of page.value) {
+      const f = it.fields || {};
+      const u = f.HLink && (f.HLink.Url || f.HLink);
+      if (f.HShow === false || !f.Title || !u) continue;
+      links.push([f.HOrder ?? 9999, f.HCategory || "Other", f.Title.trim(), u]);
+    }
+    url = page["@odata.nextLink"];
+  }
+  links.sort((a, b) => a[0] - b[0] || a[2].localeCompare(b[2]));
+  const lout = "// [category, title, url]. Generated hourly from the SharePoint list \"Handy links\" by scripts/sync.mjs.\n" +
+    "window.HANDY_LINKS=" + JSON.stringify(links.map(l => l.slice(1))) + ";\n";
+  const lprev = await readFile(LINKS_OUT, "utf8").catch(() => "");
+  if (!links.length) console.warn("Handy links list is empty; leaving links.js unchanged.");
+  else if (lprev === lout) console.log(`Handy links: no change (${links.length}).`);
+  else { await writeFile(LINKS_OUT, lout); console.log(`Handy links: updated (${links.length}).`); }
+} catch (e) { console.warn("Handy links not synced: " + e.message); }
