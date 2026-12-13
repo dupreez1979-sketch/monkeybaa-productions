@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monkey Baa productions</title>
+<meta name="claude:search" content="An interactive timeline of Monkey Baa Theatre Company productions from 2016 to 2028. Filter by Completed, Planned or Not going ahead, and switch between a horizontal year-by-year timeline and a grid of productions with their years; each entry opens that production's folder. Flat brand colours, hand-drawn character shapes and bold Gellix type.">
+<style>:root{color-scheme:light}</style>
+<style>
+@font-face{font-family:"Sebenta";src:url("fonts/Sebenta-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Gellix";src:url("fonts/Gellix-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Gellix";src:url("fonts/Gellix-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Gellix";src:url("fonts/Gellix-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --black:#000;--white:#fff;--neutral-1:#F0DBD3;--neutral-2:#EFCEBE;--grey-1:#CBD1D5;
+  --yellow:#ECEB00;--orange:#FF7552;--magenta:#FF4C80;--pink:#FF92B1;--green:#6FC483;
+  --teal:#1B5A68;--dgreen:#328276;--dred:#99351E;--gold:#B36E24;
+  --gutter:clamp(20px,4vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--white);color:var(--black)}
+body{font-family:"Sebenta",Georgia,serif;font-size:16px;line-height:1.4;padding:28px var(--gutter) 40px}
+a{color:inherit}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:28px}
+h1{font-family:"Gellix",Arial,sans-serif;font-weight:700;font-size:clamp(40px,6vw,72px);line-height:.87;letter-spacing:-.03em}
+h1 span{display:block}
+h1 span:nth-child(2){padding-left:.14em}
+.count{font-size:15px;margin-top:10px}
+.switches{display:flex;flex-wrap:wrap;gap:10px}
+.switch{display:inline-flex;border:1px solid var(--black);border-radius:999px;padding:3px;gap:3px}
+.switch button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--black);padding:9px 20px;border-radius:999px;cursor:pointer;transition:background .16s,color .16s}
+.switch button[aria-pressed="true"]{background:var(--black);color:var(--white)}
+.switch button:hover:not([aria-pressed="true"]){background:var(--neutral-1)}
+.switch button:focus-visible,a:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
+.shape{display:inline-block;width:var(--s,28px);height:var(--s,28px);flex:none;background:var(--c);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+
+/* Timeline (by year) */
+.timeline{position:relative;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
+.track{display:flex;gap:0;min-width:max-content;position:relative}
+.track::before{content:"";position:absolute;left:0;right:0;top:57px;height:1px;background:var(--black)}
+.year{width:236px;flex:none;padding-right:16px;scroll-snap-align:start}
+.yhead{height:58px;display:flex;align-items:flex-end;gap:10px;position:relative}
+.ynum{font-family:"Gellix",Arial,sans-serif;font-weight:700;font-size:44px;line-height:1;letter-spacing:-.03em;padding-bottom:8px}
+.year.now .ynum{background:var(--yellow);padding:4px 8px 6px;margin-bottom:3px}
+.ytag{font-size:13px;padding-bottom:12px}
+.dot{position:absolute;left:0;bottom:-6px;width:12px;height:12px;border-radius:50%;background:var(--black)}
+.ylist{list-style:none;padding-top:22px;display:flex;flex-direction:column;gap:8px}
+.ylist a{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--neutral-1);padding:12px 14px;min-height:56px;transition:background .16s,transform .16s}
+.ylist a:hover{background:var(--black);color:var(--white)}
+.ylist a:hover .shape{background:var(--white)}
+.pname{font-family:"Gellix",Arial,sans-serif;font-weight:600;font-size:16px;line-height:1.1;letter-spacing:-.01em}
+.pmeta{display:block;font-family:"Sebenta",Georgia,serif;font-weight:400;font-size:13px;margin-top:3px;letter-spacing:0}
+.empty{font-size:14px;padding:12px 0;color:#555}
+.hint{font-size:13px;margin-top:6px}
+
+/* By production */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.prod{background:var(--neutral-1);padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px}
+.prod:nth-child(4n+2){background:var(--neutral-2)}
+.prod:nth-child(4n+3){background:var(--grey-1)}
+.phead{display:flex;align-items:center;gap:14px}
+.phead .pname{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.years{display:flex;flex-wrap:wrap;gap:6px}
+.years a{font-size:14px;text-decoration:none;border:1px solid var(--black);border-radius:999px;padding:6px 14px;background:var(--white);transition:background .16s,color .16s}
+.years a:hover{background:var(--black);color:var(--white)}
+.years a.cd{background:transparent}
+.legend{font-size:13px;margin-top:18px}
+.chips button[aria-pressed="true"]::before{content:"\2713\00a0"}
+.ylist a.nga{background:transparent;border:1px dashed #8a8f93;color:#6b7075}
+.ylist a.nga .shape{background:#a9b0b5}
+
+.ylist a.nga .pmeta{display:block;font-style:italic}
+.ylist a.nga:hover{background:var(--grey-1);color:var(--black)}
+.ylist a.nga:hover .shape{background:#6b7075}
+.years a.nga{border-style:dashed;border-color:#8a8f93;color:#6b7075;background:transparent;text-decoration:line-through}
+.years a.nga:hover{background:var(--grey-1);color:var(--black)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1><span>Our</span><span>productions</span></h1>
+    <p class="count" id="count"></p>
+  </div>
+  <div class="switches">
+    <div class="switch chips" role="group" aria-label="Show productions by status">
+      <button type="button" data-st="c" aria-pressed="true">Completed</button>
+      <button type="button" data-st="p" aria-pressed="true">Planned</button>
+      <button type="button" data-st="n" aria-pressed="false">Not going ahead</button>
+    </div>
+    <div class="switch" role="group" aria-label="View productions">
+      <button type="button" id="btnYear" aria-pressed="true">By year</button>
+      <button type="button" id="btnProd" aria-pressed="false">By production</button>
+    </div>
+  </div>
+</div>
+
+<section id="viewYear" aria-label="Productions by year">
+  <div class="timeline" id="timeline"><div class="track" id="track"></div></div>
+  <p class="hint">Scroll sideways to move through the years. Each card opens that year's folder.</p>
+</section>
+
+<section id="viewProd" aria-label="Productions by name" hidden>
+  <div class="grid" id="grid"></div>
+  <p class="legend">Each year opens that production's folder. Outlined years with "CD" are creative developments. Dashed, struck-through years are not going ahead.</p>
+</section>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var data=(window.PRODUCTIONS||[]).map(function(r){return {title:r[0],year:r[1],cd:!!r[2],url:r[3],st:r[4]||'c',nga:r[4]==='n'};});
+  var all=data;
+  var shapes=["starburst","peaks","dome","octagon","bumps","star","triangle","blob","lozenge","block","peanut","bowls","column","zigzag","bowtie"];
+  var colours=["--teal","--orange","--magenta","--dgreen","--gold","--dred","--green","--pink","--teal","--orange","--dgreen","--magenta","--gold","--dred","--green","--pink","--teal","--orange"];
+  var titles=Array.from(new Set(data.map(function(d){return d.title;}))).sort(function(a,b){return a.replace(/^The /,'').localeCompare(b.replace(/^The /,''));});
+  var look={};
+  titles.forEach(function(t,i){look[t]={m:"url(shapes/shape-"+shapes[i%shapes.length]+".png)",c:"var("+colours[i%colours.length]+")"};});
+  function shape(t,size){var s=document.createElement('span');s.className='shape';s.setAttribute('aria-hidden','true');s.style.setProperty('--m',look[t].m);s.style.setProperty('--c',look[t].c);if(size)s.style.setProperty('--s',size+'px');return s;}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+  function link(href){var a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';return a;}
+
+  var years=all.map(function(d){return d.year;});
+  var minY=Math.min.apply(null,years),maxY=Math.max.apply(null,years);
+  var thisYear=new Date().getFullYear();
+  var track=document.getElementById('track'),grid=document.getElementById('grid'),tl=document.getElementById('timeline');
+  function render(on){
+  data=all.filter(function(d){return on[d.st];});
+  var shown=Array.from(new Set(data.map(function(d){return d.title;})));
+  document.getElementById('count').textContent=data.length?shown.length+' production'+(shown.length===1?'':'s')+' across '+(maxY-minY+1)+' years, '+minY+' to '+maxY:'Nothing to show: turn on a status above';
+  track.innerHTML='';grid.innerHTML='';
+
+  // By year
+  for(var y=minY;y<=maxY;y++){
+    var col=el('div','year'+(y===thisYear?' now':''));
+    var head=el('div','yhead');head.appendChild(el('span','dot'));
+    head.appendChild(el('span','ynum',String(y)));
+    if(y===thisYear) head.appendChild(el('span','ytag','This year'));
+    col.appendChild(head);
+    var items=data.filter(function(d){return d.year===y;}).sort(function(a,b){return a.title.localeCompare(b.title);});
+    var ul=el('ul','ylist');
+    if(!items.length){ul.appendChild(el('li','empty','Nothing this year'));}
+    items.forEach(function(d){
+      var li=el('li');var a=link(d.url);if(d.nga)a.className='nga';a.setAttribute('aria-label',d.title+', '+d.year+(d.cd?', creative development':'')+(d.nga?', not going ahead':'')+', open folder');
+      a.appendChild(shape(d.title,30));
+      var t=el('span','pname',d.title);if(d.cd)t.appendChild(el('span','pmeta','Creative development'));if(d.nga)t.appendChild(el('span','pmeta','Not going ahead'));
+      a.appendChild(t);li.appendChild(a);ul.appendChild(li);
+    });
+    col.appendChild(ul);track.appendChild(col);
+  }
+  // scroll so the current year is in view
+  requestAnimationFrame(function(){var now=track.querySelector('.now');if(now){tl.scrollLeft=Math.max(0,now.offsetLeft-2*now.offsetWidth);}else{tl.scrollLeft=tl.scrollWidth;}});
+
+  // By production
+  titles.filter(function(t){return shown.indexOf(t)>-1;}).forEach(function(t){
+    var card=el('article','prod');var h=el('div','phead');h.appendChild(shape(t,40));h.appendChild(el('h2','pname',t));card.appendChild(h);
+    var ys=el('div','years');
+    data.filter(function(d){return d.title===t;}).sort(function(a,b){return a.year-b.year;}).forEach(function(d){
+      var a=link(d.url);a.textContent=d.year+(d.cd?' CD':'');a.className=(d.cd?'cd ':'')+(d.nga?'nga':'');if(d.nga)a.title='Not going ahead';
+      a.setAttribute('aria-label',t+' '+d.year+(d.cd?' creative development':'')+', open folder');ys.appendChild(a);
+    });
+    card.appendChild(ys);grid.appendChild(card);
+  });
+  }
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chips button'));
+  function refresh(){var on={};chips.forEach(function(b){on[b.dataset.st]=b.getAttribute('aria-pressed')==='true';});render(on);}
+  chips.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');refresh();});});
+  refresh();
+
+  // Switch
+  var bY=document.getElementById('btnYear'),bP=document.getElementById('btnProd'),vY=document.getElementById('viewYear'),vP=document.getElementById('viewProd');
+  function show(which){var y=which==='year';bY.setAttribute('aria-pressed',y);bP.setAttribute('aria-pressed',!y);vY.hidden=!y;vP.hidden=y;try{localStorage.setItem('mbProdView',which);}catch(e){}}
+  bY.addEventListener('click',function(){show('year');});bP.addEventListener('click',function(){show('prod');});
+  var saved=null;try{saved=localStorage.getItem('mbProdView');}catch(e){}
+  var q=new URLSearchParams(location.search).get('view');
+  show(q==='production'?'prod':(q==='year'?'year':(saved||'year')));
+})();
+</script>
+</body>
+</html>
